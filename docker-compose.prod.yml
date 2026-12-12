@@ -1,0 +1,80 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg-database
+    restart: unless-stopped
+     
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: quickpoll
+      
+      
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d quickpoll"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-db
+    restart: unless-stopped
+
+    
+
+    volumes:
+      - redisdata:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: ghcr.io/${GITHUB_USER:-<github-username>}/quickpoll-backend:${IMAGE_TAG:-latest}
+    container_name: poll-backend
+    ports:
+      - "5000:5000"
+
+    environment:
+      PORT: 5000
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: quickpoll
+      POSTGRES_PORT: 5432
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+    depends_on:
+      postgres: 
+        condition: service_healthy
+
+      redis:
+        condition: service_healthy
+
+  frontend:
+    image: ghcr.io/${GITHUB_USER:-<github-username>}/quickpoll-frontend:${IMAGE_TAG:-latest}
+    container_name: poll-frontend
+    ports:
+      - "80:80"
+
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  redisdata:
+
+
+
+
+    
+
+    
+      
