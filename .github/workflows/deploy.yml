@@ -55,6 +55,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      steps:
+      - name: Set lowercase owner
+        run: echo "GITHUB_USER=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.0.3
         with:
