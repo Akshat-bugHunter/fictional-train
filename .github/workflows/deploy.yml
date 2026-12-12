@@ -55,7 +55,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      steps:
       - name: Set lowercase owner
         run: echo "GITHUB_USER=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
       - name: Deploy to EC2
@@ -68,11 +67,3 @@ jobs:
             cd ~/quickpoll
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d
-
-
-
-
-
-     
-
- 
