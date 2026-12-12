@@ -65,5 +65,6 @@ jobs:
           key: ${{secrets.EC2_SSH_KEY}}
           script: |
             cd ~/quickpoll
+            export GITHUB_USER="${{ env.GITHUB_USER }}"
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d
