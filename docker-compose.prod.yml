@@ -38,8 +38,8 @@ services:
   backend:
     image: ghcr.io/${GITHUB_USER:-<github-username>}/quickpoll-backend:${IMAGE_TAG:-latest}
     container_name: poll-backend
-    ports:
-      - "5000:5000"
+    # ports:
+    #   - "5000:5000"
 
     environment:
       PORT: 5000
